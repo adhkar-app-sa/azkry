@@ -1,9 +1,9 @@
 // Adhkar PWA service worker.
-const CACHE = 'adhkar-pwa-v3';
+const CACHE = 'adhkar-pwa-v4';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
-    e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+    e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRECACHE.map((u) => fetch(new Request(u, { cache: 'reload' })).then((r) => { if (!r.ok) throw new Error(u); return c.put(u, r); })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
     e.waitUntil(
@@ -27,10 +27,10 @@ self.addEventListener('fetch', (e) => {
     if (url.origin !== location.origin) return;
     if (e.request.mode === 'navigate') {
         e.respondWith(
-            caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {
+            fetch(e.request, { cache: 'no-cache' }).then((r) => {
                 if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
                 return r;
-            }).catch(() => caches.match('./index.html')))
+            }).catch(() => caches.match(e.request).then((hit) => hit || caches.match('./index.html')))
         );
         return;
     }
