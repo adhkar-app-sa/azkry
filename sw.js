@@ -1,5 +1,5 @@
 // Adhkar PWA service worker.
-const CACHE = 'adhkar-pwa-v8';
+const CACHE = 'adhkar-pwa-v9';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon-v2-192.png', './icon-v2-512.png'];
 
 self.addEventListener('install', (e) => {
