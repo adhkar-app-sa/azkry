@@ -202,7 +202,7 @@ html[data-theme=dark] nav.az-tabs{box-shadow:0 -4px 16px rgba(0,0,0,.4)}
 
 
 /* ---------- full-screen splash ---------- */
-#nd-splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(168deg,#2e7160 0%,#265d4f 46%,#1d4a3f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Amiri,serif;opacity:1;transition:opacity .5s ease}
+#nd-splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(168deg,#2e7160 0%,#265d4f 46%,#1d4a3f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Amiri,serif;opacity:1;transition:opacity .35s ease}
 #nd-splash.nd-out{opacity:0;pointer-events:none}
 #nd-splash .nd-stars{position:absolute;inset:0;opacity:.32}
 #nd-splash .nd-glow{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(233,201,130,.16) 0%,rgba(233,201,130,0) 68%)}
@@ -212,6 +212,15 @@ html[data-theme=dark] nav.az-tabs{box-shadow:0 -4px 16px rgba(0,0,0,.4)}
 #nd-splash .nd-sub{position:relative;margin-top:13px;font-size:14px;color:#eef2ea;opacity:.8;animation:nd-rise .7s .35s ease both}
 @keyframes nd-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes nd-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* nav v2: hide morning/evening tabs (stay in DOM for deep links), round center Mushaf */
+.az-tab:nth-child(2),.az-tab:nth-child(3){display:none!important}
+nav.az-tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;align-items:end}
+.az-tab:nth-child(1){grid-column:1}
+.az-tab:nth-child(4){grid-column:2;transform:translateX(18px)}
+.az-tab:nth-child(5){grid-column:3;transform:translateX(-18px)}
+.az-tab:nth-child(6){position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#357f6d,#2f6f62)!important;box-shadow:0 8px 18px rgba(31,77,64,.38),0 0 0 3px #c9a24b!important;font-size:0!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;padding:0!important;z-index:60}
+.az-tab:nth-child(6)::before{width:26px;height:26px;background-size:26px;margin:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f5e6c4%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206.5C10%204.9%207.4%204.3%204%204.3v14.5c3.4%200%206%20.6%208%202.2%202-1.6%204.6-2.2%208-2.2V4.3c-3.4%200-6%20.6-8%202.2z%22%20fill%3D%22rgba(245%2C230%2C196%2C0.28)%22%2F%3E%3Cpath%20d%3D%22M12%206.5V21%22%2F%3E%3C%2Fsvg%3E")}
 </style>
 <script>
 (function(){
@@ -227,8 +236,8 @@ html[data-theme=dark] nav.az-tabs{box-shadow:0 -4px 16px rgba(0,0,0,.4)}
     +'<div class="nd-rule"></div>'
     +'<div class="nd-sub">مواقيت الصلاة والأذكار والمسبحة والمصحف</div>';
   document.body.appendChild(sp);
-  setTimeout(function(){sp.classList.add('nd-out');},1600);
-  setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},2300);
+  setTimeout(function(){sp.classList.add('nd-out');},600);
+  setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},1000);
   /* theme toggle */
   var b=document.createElement('button');
   b.id='nd-theme-toggle'; b.type='button';
