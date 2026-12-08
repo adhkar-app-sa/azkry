@@ -215,12 +215,19 @@ html[data-theme=dark] nav.az-tabs{box-shadow:0 -4px 16px rgba(0,0,0,.4)}
 
 /* nav v2: hide morning/evening tabs (stay in DOM for deep links), round center Mushaf */
 .az-tab:nth-child(2),.az-tab:nth-child(3){display:none!important}
-nav.az-tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;align-items:end}
+nav.az-tabs{display:grid!important;grid-template-columns:repeat(5,1fr)!important;align-items:end}
 .az-tab:nth-child(1){grid-column:1}
-.az-tab:nth-child(4){grid-column:2;transform:translateX(18px)}
-.az-tab:nth-child(5){grid-column:3;transform:translateX(-18px)}
+.az-tab:nth-child(4){grid-column:2}
+.az-tab:nth-child(5){grid-column:4}
 .az-tab:nth-child(6){position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#357f6d,#2f6f62)!important;box-shadow:0 8px 18px rgba(31,77,64,.38),0 0 0 3px #c9a24b!important;font-size:0!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;padding:0!important;z-index:60}
 .az-tab:nth-child(6)::before{width:26px;height:26px;background-size:26px;margin:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23f5e6c4%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206.5C10%204.9%207.4%204.3%204%204.3v14.5c3.4%200%206%20.6%208%202.2%202-1.6%204.6-2.2%208-2.2V4.3c-3.4%200-6%20.6-8%202.2z%22%20fill%3D%22rgba(245%2C230%2C196%2C0.28)%22%2F%3E%3Cpath%20d%3D%22M12%206.5V21%22%2F%3E%3C%2Fsvg%3E")}
+
+#nd-theme-toggle{display:none!important}
+#nd-nav-theme{grid-column:5;background:transparent;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px;font-size:10.5px;font-weight:700;color:var(--nd-ink2);font-family:inherit}
+#nd-nav-theme svg{width:22px;height:22px;display:block;margin:0 auto}
+#nd-nav-theme .nd-icon-sun{display:none}
+html[data-theme=dark] #nd-nav-theme .nd-icon-sun{display:block}
+html[data-theme=dark] #nd-nav-theme .nd-icon-moon{display:none}
 </style>
 <script>
 (function(){
@@ -289,6 +296,15 @@ nav.az-tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important
     return g;
   }
   function ensure(){
+    var nav=document.querySelector('nav.az-tabs');
+    if(nav&&!document.getElementById('nd-nav-theme')){
+      var tb=document.createElement('button');
+      tb.type='button';tb.id='nd-nav-theme';tb.setAttribute('aria-label','تبديل صباحي / مسائي');
+      tb.innerHTML=b.innerHTML+'<span>صباحي/مسائي</span>';
+      tb.addEventListener('click',function(){b.click();});
+      nav.appendChild(tb);
+    }
+
     /* tag the tasbih subheading for hiding */
     [].forEach.call(document.querySelectorAll('h3.az-sub'),function(h){
       if(h.textContent.trim()==='المسبحة') h.classList.add('nd-hide-sub');
